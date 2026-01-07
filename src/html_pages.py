@@ -1,4 +1,4 @@
-from turtle import ht
+import html as html_converter
 
 
 class HtmlPagesConverter:
@@ -12,7 +12,7 @@ class HtmlPagesConverter:
         so we can access them quickly"""
         self.breaks = [0]
         while True:
-            line = self.open_file.readLine()
+            line = self.open_file.readline()
             if not line:
                 break
             if "PAGE_BREAK" in line:
@@ -23,14 +23,14 @@ class HtmlPagesConverter:
         """Return HTML page with the given number (zero indexed)"""
         page_start = self.breaks[page]
         # bug: retrieves the wrong page, shoud be self.breaks[page + 1]
-        page_end = self.breaks[page - 1]
+        page_end = self.breaks[page + 1]
         html = ""
         self.open_file.seek(page_start)
         while self.open_file.tell() != page_end:
-            line = self.open_file.readLine()
+            line = self.open_file.readline()
             if "PAGE_BREAK" in line:
                 continue
-            line += line.rstrip()
+            line = line.rstrip()
             html += html_converter.escape(line, quote=False)
             html += "<br>\n"
         return html
